@@ -58,12 +58,17 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
     }
 
     // Eight complete 28-unit component rows, plus the headings, chrome and action row.
-    public BSize PreferredSize { get; set; } = new(620, 416);
-    public BColor Background { get; set; } = StandardControlPaint.Surface;
-    public BColor TitleBarBackground { get; set; } = StandardControlPaint.SurfaceAlt;
-    public BColor TitleForeground { get; set; } = StandardControlPaint.Text;
-    public BColor TextForeground { get; set; } = StandardControlPaint.Text;
-    public BColor BorderColor { get; set; } = StandardControlPaint.Border;
+    public BSize PreferredSize
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = new(620, 416);
+
+    public BColor Background { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
+    public BColor TitleBarBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.SurfaceAlt;
+    public BColor TitleForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
+    public BColor TextForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
+    public BColor BorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
     public StandardButton OkButton => _okButton;
     public StandardListView ComponentList => _componentList;
     public StandardButton WebsiteButton => _websiteButton;
@@ -78,7 +83,6 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
         BorderColor = theme.Border;
         foreach (IStandardThemedControl child in Children.OfType<IStandardThemedControl>())
             child.ApplyTheme(theme);
-        Invalidate(UiInvalidationKind.Render);
     }
 
     protected override void OnContentChanged()
@@ -169,7 +173,7 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
                 StandardWindowChromePaint.DrawIcon(context.RenderList, layout.Icon, Icon.Image);
             StandardWindowChromePaint.DrawTitleText(context.RenderList, layout.Title, Title, BFontStyle.Default, TitleForeground);
             StandardWindowChromePaint.DrawButton(context.RenderList, layout.CloseButton, StandardWindowChromeGlyph.Close,
-                _chrome.HotPart == UiWindowChromePart.Close, _chrome.PressedPart == UiWindowChromePart.Close, TitleForeground);
+                _chrome.HotPart == UiWindowChromePart.Close, _chrome.PressedPart == UiWindowChromePart.Close, TitleForeground, StandardControlPaint.GetTheme(this));
         }
         _titleLabel.Foreground = TitleForeground;
         _productLabel.Foreground = TextForeground;

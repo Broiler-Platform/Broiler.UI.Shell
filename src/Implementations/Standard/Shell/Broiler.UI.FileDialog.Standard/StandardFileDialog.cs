@@ -225,49 +225,61 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
         _placesList.SelectedBackground = theme.AccentSoft;
     }
 
-    public BColor Background { get; set; } = StandardControlPaint.Surface;
+    public BColor Background { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
 
-    public BColor PanelBackground { get; set; } = StandardControlPaint.SurfaceAlt;
+    public BColor PanelBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.SurfaceAlt;
 
-    public BColor TitleBarBackground { get; set; } = StandardControlPaint.Accent;
+    public BColor TitleBarBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Accent;
 
-    public BColor TitleForeground { get; set; } = BColor.White;
+    public BColor TitleForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BColor.White;
 
-    public BColor BorderColor { get; set; } = StandardControlPaint.BorderStrong;
+    public BColor BorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.BorderStrong;
 
-    public BColor DividerColor { get; set; } = StandardControlPaint.Border;
+    public BColor DividerColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
 
-    public BColor PathBackground { get; set; } = StandardControlPaint.Surface;
+    public BColor PathBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
 
-    public BFontStyle TitleFont { get; set; } = new("Segoe UI", 14, BFontWeight.SemiBold);
+    public BFontStyle TitleFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 14, BFontWeight.SemiBold);
 
-    public BFontStyle DescriptionFont { get; set; } = new("Segoe UI", 12);
+    public BFontStyle DescriptionFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 12);
 
-    public BFontStyle HeaderFont { get; set; } = new("Segoe UI", 12, BFontWeight.SemiBold);
+    public BFontStyle HeaderFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 12, BFontWeight.SemiBold);
 
-    public BFontStyle LabelFont { get; set; } = new("Segoe UI", 12);
+    public BFontStyle LabelFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 12);
 
-    public BFontStyle PathFont { get; set; } = new("Segoe UI", 12);
+    public BFontStyle PathFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 12);
 
-    public BFontStyle StatusFont { get; set; } = new("Segoe UI", 12);
+    public BFontStyle StatusFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = new("Segoe UI", 12);
 
-    public BColor PathForeground { get; set; } = StandardControlPaint.Text;
+    public BColor PathForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
 
-    public BColor LabelForeground { get; set; } = StandardControlPaint.TextMuted;
+    public BColor LabelForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.TextMuted;
 
-    public BColor HeaderForeground { get; set; } = StandardControlPaint.Text;
+    public BColor HeaderForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
 
-    public BColor StatusForeground { get; set; } = StandardControlPaint.TextMuted;
+    public BColor StatusForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.TextMuted;
 
-    public BSize PreferredSize { get; set; } = new(820, 520);
+    public BSize PreferredSize
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = new(820, 520);
 
-    public double TitleBarHeight { get; set; } = 34;
+    public double TitleBarHeight
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 34;
 
-    public double PathRowHeight { get; set; } = 28;
+    public double PathRowHeight { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Arrange | UiInvalidationKind.Render); } = 28;
 
-    public double Padding { get; set; } = 14;
+    public double Padding
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 14;
 
-    public double Gap { get; set; } = 10;
+    public double Gap { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Arrange | UiInvalidationKind.Render); } = 10;
 
     /// <summary>What the dialog lists folders with.</summary>
     public IUiFileDialogDirectoryProvider DirectoryProvider => _directoryProvider;
@@ -508,7 +520,7 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
                 Title, TitleFont, TitleForeground);
 
         if (!_placesPanelBounds.IsEmpty)
-            StandardControlPaint.FillRounded(context.RenderList, _placesPanelBounds, PanelBackground, StandardControlPaint.SmallRadius);
+            StandardControlPaint.FillRounded(context.RenderList, _placesPanelBounds, PanelBackground, StandardControlPaint.GetTheme(this).SmallRadius);
 
         DrawDialogText(context);
         DrawCurrentDirectory(context);
@@ -822,8 +834,9 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
         if (_pathBounds.IsEmpty)
             return;
 
-        StandardControlPaint.FillRounded(context.RenderList, _pathBounds, PathBackground, StandardControlPaint.SmallRadius);
-        StandardControlPaint.StrokeRounded(context.RenderList, _pathBounds, DividerColor, StandardControlPaint.SmallRadius, 1);
+        double radius = StandardControlPaint.GetTheme(this).SmallRadius;
+        StandardControlPaint.FillRounded(context.RenderList, _pathBounds, PathBackground, radius);
+        StandardControlPaint.StrokeRounded(context.RenderList, _pathBounds, DividerColor, radius, 1);
 
         double y = _pathBounds.Top + Math.Max(0, (_pathBounds.Height - BTextMeasurer.GetLineHeight(PathFont)) / 2);
         context.RenderList.PushClip(_pathBounds);

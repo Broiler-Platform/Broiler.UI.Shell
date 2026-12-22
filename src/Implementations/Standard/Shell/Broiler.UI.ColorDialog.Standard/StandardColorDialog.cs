@@ -125,12 +125,17 @@ public sealed class StandardColorDialog : UiColorDialog, IStandardThemedControl
         SyncControls();
     }
 
-    public BColor Background { get; set; } = StandardControlPaint.Surface;
-    public BColor TitleBarBackground { get; set; } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
-    public BColor TitleForeground { get; set; } = StandardControlPaint.Text;
-    public BColor BorderColor { get; set; } = StandardControlPaint.Border;
-    public BFontStyle TitleFont { get; set; } = BFontStyle.Default;
-    public BSize PreferredSize { get; set; } = new(680, 486);
+    public BColor Background { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
+    public BColor TitleBarBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
+    public BColor TitleForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
+    public BColor BorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
+    public BFontStyle TitleFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BFontStyle.Default;
+
+    public BSize PreferredSize
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = new(680, 486);
 
     public void ApplyTheme(StandardThemeTokens theme)
     {
@@ -140,6 +145,7 @@ public sealed class StandardColorDialog : UiColorDialog, IStandardThemedControl
         BorderColor = theme.Border;
         _accent = theme.Accent;
         _labelFont = theme.FontBody;
+        Invalidate(UiInvalidationKind.Render);
     }
 
     protected override void OnOpened()
@@ -536,7 +542,7 @@ public sealed class StandardColorDialog : UiColorDialog, IStandardThemedControl
 
         void DrawButton(BRect bounds, StandardWindowChromeGlyph glyph, UiWindowChromePart part) =>
             StandardWindowChromePaint.DrawButton(renderList, bounds, glyph,
-                _chrome.HotPart == part, _chrome.PressedPart == part, TitleForeground);
+                _chrome.HotPart == part, _chrome.PressedPart == part, TitleForeground, StandardControlPaint.GetTheme(this));
     }
     private sealed class Channel(string label, StandardSlider slider, StandardSpinBox input)
     {
