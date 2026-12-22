@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using Broiler.Graphics;
 using Broiler.Graphics.Color;
 using Broiler.Graphics.Geometry;
@@ -302,9 +301,9 @@ public sealed class StandardPrintDialog : UiPrintDialog, IStandardThemedControl
 
         if (input.Kind == UiInputEventKind.KeyboardKey && input.KeyTransition == KeyboardKeyTransition.Down)
         {
-            if (IsKey(input, BVirtualKey.Escape, "Escape"))
+            if (input.IsKey(BVirtualKey.Escape, "Escape"))
                 return Cancel();
-            if (IsKey(input, BVirtualKey.Enter, "Enter"))
+            if (input.IsKey(BVirtualKey.Enter, "Enter"))
                 return AcceptPrint();
         }
 
@@ -590,11 +589,6 @@ public sealed class StandardPrintDialog : UiPrintDialog, IStandardThemedControl
             bounds.Top + TitleBarHeight + Padding,
             Math.Max(0, bounds.Width - Padding * 2),
             Math.Max(0, bounds.Height - TitleBarHeight - Padding * 2));
-
-    private static bool IsKey(UiInputEvent input, int nativeKeyCode, string name) =>
-        input.NativeKeyCode == nativeKeyCode ||
-        string.Equals(input.KeyName, name, StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(input.KeyName, "VirtualKey:" + nativeKeyCode.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal);
 
     private static double ClampDesired(double desired, double available) =>
         double.IsInfinity(available) ? desired : Math.Min(desired, Math.Max(0, available));

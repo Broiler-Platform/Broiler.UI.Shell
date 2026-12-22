@@ -807,11 +807,11 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
         if (input.KeyTransition != KeyboardKeyTransition.Down)
             return false;
 
-        if (IsKey(input, BVirtualKey.Escape, "Escape"))
+        if (input.IsKey(BVirtualKey.Escape, "Escape"))
             return Cancel();
-        if (IsKey(input, BVirtualKey.Back, "Backspace"))
+        if (input.IsKey(BVirtualKey.Back, "Backspace"))
             return NavigateUp();
-        if (IsKey(input, BVirtualKey.Enter, "Enter"))
+        if (input.IsKey(BVirtualKey.Enter, "Enter"))
             return AcceptSelection();
 
         return false;
@@ -1077,11 +1077,6 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
 
         return path + Path.DirectorySeparatorChar;
     }
-
-    private static bool IsKey(UiInputEvent input, int nativeKeyCode, string name) =>
-        input.NativeKeyCode == nativeKeyCode ||
-        string.Equals(input.KeyName, name, StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(input.KeyName, "VirtualKey:" + nativeKeyCode.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
 
     private static double ClampDesired(double desired, double available) =>
         double.IsInfinity(available) ? desired : Math.Min(desired, Math.Max(0, available));

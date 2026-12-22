@@ -186,9 +186,9 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
             return true;
         if (input.Kind != UiInputEventKind.KeyboardKey || input.KeyTransition != KeyboardKeyTransition.Down)
             return false;
-        if (IsKey(input, BVirtualKey.Escape, "Escape"))
+        if (input.IsKey(BVirtualKey.Escape, "Escape"))
             return Cancel();
-        if (IsKey(input, BVirtualKey.Enter, "Enter"))
+        if (input.IsKey(BVirtualKey.Enter, "Enter"))
         {
             if (!_okButton.IsEnabled)
                 return false;
@@ -200,10 +200,6 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
 
     protected override bool HitTestMoveGrip(BPoint position) =>
         _chrome.Layout.HitTest(position) == UiWindowChromePart.TitleBar;
-
-    private static bool IsKey(UiInputEvent input, int code, string name) =>
-        input.NativeKeyCode == code || string.Equals(input.KeyName, name, StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(input.KeyName, "VirtualKey:" + code.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
 
     private static double ClampDesired(double desired, double available) =>
         double.IsInfinity(available) ? desired : Math.Min(desired, Math.Max(0, available));
