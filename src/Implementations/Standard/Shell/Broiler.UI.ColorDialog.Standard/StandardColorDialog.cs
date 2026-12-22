@@ -471,9 +471,9 @@ public sealed class StandardColorDialog : UiColorDialog, IStandardThemedControl
             return true;
         if (input.Kind != UiInputEventKind.KeyboardKey || input.KeyTransition != KeyboardKeyTransition.Down)
             return false;
-        if (input.NativeKeyCode == BVirtualKey.Escape || input.KeyName is "Escape" or "VirtualKey:27")
+        if (input.IsKey(BVirtualKey.Escape, "Escape"))
             return Cancel();
-        return (input.NativeKeyCode == BVirtualKey.Enter || input.KeyName is "Enter" or "VirtualKey:13") && ConfirmColor();
+        return input.IsKey(BVirtualKey.Enter, "Enter") && ConfirmColor();
     }
 
     private bool HandlePlaneInput(UiInputEvent input)
