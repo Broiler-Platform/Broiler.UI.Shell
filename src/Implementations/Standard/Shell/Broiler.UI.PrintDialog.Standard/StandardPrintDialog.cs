@@ -135,32 +135,44 @@ public sealed class StandardPrintDialog : UiPrintDialog, IStandardThemedControl
         SyncAll();
     }
 
-    public BColor Background { get; set; } = StandardControlPaint.Surface;
+    public BColor Background { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
 
-    public BColor TitleBarBackground { get; set; } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
+    public BColor TitleBarBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
 
-    public BColor TitleForeground { get; set; } = StandardControlPaint.Text;
+    public BColor TitleForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
 
-    public BColor BorderColor { get; set; } = StandardControlPaint.Border;
+    public BColor BorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
 
-    public BColor LabelForeground { get; set; } = StandardControlPaint.TextMuted;
+    public BColor LabelForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.TextMuted;
 
-    public BColor ProblemForeground { get; set; } = BColor.FromArgb(0xFF, 0xB0, 0x2A, 0x2A);
+    public BColor ProblemForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BColor.FromArgb(0xFF, 0xB0, 0x2A, 0x2A);
 
-    public BFontStyle TitleFont { get; set; } = BFontStyle.Default;
+    public BFontStyle TitleFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BFontStyle.Default;
 
-    public BFontStyle LabelFont { get; set; } = BFontStyle.Default with { Size = 13 };
+    public BFontStyle LabelFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BFontStyle.Default with { Size = 13 };
 
-    public BSize PreferredSize { get; set; } = new(760, 520);
+    public BSize PreferredSize
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = new(760, 520);
 
-    public double TitleBarHeight { get; set; } = 30;
+    public double TitleBarHeight
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 30;
 
-    public double Padding { get; set; } = 12;
+    public double Padding
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 12;
 
-    public double Gap { get; set; } = 8;
+    public double Gap { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Arrange | UiInvalidationKind.Render); } = 8;
 
     /// <summary>The width of the column of choices; the preview takes the rest.</summary>
-    public double OptionsWidth { get; set; } = 260;
+    public double OptionsWidth { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Arrange | UiInvalidationKind.Render); } = 260;
 
     public StandardComboBox PrinterCombo => _printerCombo;
 
@@ -196,7 +208,6 @@ public sealed class StandardPrintDialog : UiPrintDialog, IStandardThemedControl
         TitleForeground = theme.Text;
         BorderColor = theme.Border;
         LabelForeground = theme.TextMuted;
-        Invalidate(UiInvalidationKind.Render);
     }
 
     protected override void OnPrintersChanged() => SyncAll();

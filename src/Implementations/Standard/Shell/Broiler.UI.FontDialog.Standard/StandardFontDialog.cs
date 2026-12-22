@@ -153,27 +153,31 @@ public sealed class StandardFontDialog : UiFontDialog, IStandardThemedControl
         PreviewBackground = theme.SurfaceAlt;
     }
 
-    public BColor Background { get; set; } = StandardControlPaint.Surface;
+    public BColor Background { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Surface;
 
-    public BColor TitleBarBackground { get; set; } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
+    public BColor TitleBarBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BColor.FromArgb(0xFF, 0xF2, 0xF6, 0xFB);
 
-    public BColor TitleForeground { get; set; } = StandardControlPaint.Text;
+    public BColor TitleForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
 
-    public BColor BorderColor { get; set; } = StandardControlPaint.Border;
+    public BColor BorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
 
-    public BColor LabelForeground { get; set; } = StandardControlPaint.TextMuted;
+    public BColor LabelForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.TextMuted;
 
-    public BColor PreviewForeground { get; set; } = StandardControlPaint.Text;
+    public BColor PreviewForeground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Text;
 
-    public BColor PreviewBackground { get; set; } = StandardControlPaint.SurfaceDisabled;
+    public BColor PreviewBackground { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.SurfaceDisabled;
 
-    public BColor PreviewBorderColor { get; set; } = StandardControlPaint.Border;
+    public BColor PreviewBorderColor { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = StandardControlPaint.Border;
 
-    public BFontStyle TitleFont { get; set; } = BFontStyle.Default;
+    public BFontStyle TitleFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BFontStyle.Default;
 
-    public BFontStyle LabelFont { get; set; } = BFontStyle.Default with { Size = 13 };
+    public BFontStyle LabelFont { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Render); } = BFontStyle.Default with { Size = 13 };
 
-    public BSize PreferredSize { get; set; } = new(560, 384);
+    public BSize PreferredSize
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = new(560, 384);
 
     /// <summary>
     /// The smallest the dialog still lays out as designed. It is resizable, so this is what the
@@ -181,11 +185,19 @@ public sealed class StandardFontDialog : UiFontDialog, IStandardThemedControl
     /// </summary>
     public BSize MinimumSize { get; set; } = new(420, 300);
 
-    public double TitleBarHeight { get; set; } = 30;
+    public double TitleBarHeight
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 30;
 
-    public double Padding { get; set; } = 12;
+    public double Padding
+    {
+        get;
+        set => SetAndInvalidate(ref field, value, UiInvalidationKind.Measure | UiInvalidationKind.Arrange | UiInvalidationKind.Render);
+    } = 12;
 
-    public double Gap { get; set; } = 8;
+    public double Gap { get; set => SetAndInvalidate(ref field, value, UiInvalidationKind.Arrange | UiInvalidationKind.Render); } = 8;
 
     public StandardListView FamilyList => _familyList;
 
