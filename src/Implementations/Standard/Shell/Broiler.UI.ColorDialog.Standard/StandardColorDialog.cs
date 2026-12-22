@@ -542,7 +542,7 @@ public sealed class StandardColorDialog : UiColorDialog, IStandardThemedControl
 
         void DrawButton(BRect bounds, StandardWindowChromeGlyph glyph, UiWindowChromePart part) =>
             StandardWindowChromePaint.DrawButton(renderList, bounds, glyph,
-                _chrome.HotPart == part, _chrome.PressedPart == part, TitleForeground);
+                _chrome.HotPart == part, _chrome.PressedPart == part, TitleForeground, StandardControlPaint.GetTheme(this));
     }
     private sealed class Channel(string label, StandardSlider slider, StandardSpinBox input)
     {

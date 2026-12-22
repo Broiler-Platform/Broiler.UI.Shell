@@ -520,7 +520,7 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
                 Title, TitleFont, TitleForeground);
 
         if (!_placesPanelBounds.IsEmpty)
-            StandardControlPaint.FillRounded(context.RenderList, _placesPanelBounds, PanelBackground, StandardControlPaint.SmallRadius);
+            StandardControlPaint.FillRounded(context.RenderList, _placesPanelBounds, PanelBackground, StandardControlPaint.GetTheme(this).SmallRadius);
 
         DrawDialogText(context);
         DrawCurrentDirectory(context);
@@ -834,8 +834,9 @@ public sealed class StandardFileDialog : UiFileDialog, IStandardThemedControl
         if (_pathBounds.IsEmpty)
             return;
 
-        StandardControlPaint.FillRounded(context.RenderList, _pathBounds, PathBackground, StandardControlPaint.SmallRadius);
-        StandardControlPaint.StrokeRounded(context.RenderList, _pathBounds, DividerColor, StandardControlPaint.SmallRadius, 1);
+        double radius = StandardControlPaint.GetTheme(this).SmallRadius;
+        StandardControlPaint.FillRounded(context.RenderList, _pathBounds, PathBackground, radius);
+        StandardControlPaint.StrokeRounded(context.RenderList, _pathBounds, DividerColor, radius, 1);
 
         double y = _pathBounds.Top + Math.Max(0, (_pathBounds.Height - BTextMeasurer.GetLineHeight(PathFont)) / 2);
         context.RenderList.PushClip(_pathBounds);

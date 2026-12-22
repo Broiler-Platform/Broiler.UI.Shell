@@ -173,7 +173,7 @@ public sealed class StandardAboutDialog : UiAboutDialog, IStandardThemedControl
                 StandardWindowChromePaint.DrawIcon(context.RenderList, layout.Icon, Icon.Image);
             StandardWindowChromePaint.DrawTitleText(context.RenderList, layout.Title, Title, BFontStyle.Default, TitleForeground);
             StandardWindowChromePaint.DrawButton(context.RenderList, layout.CloseButton, StandardWindowChromeGlyph.Close,
-                _chrome.HotPart == UiWindowChromePart.Close, _chrome.PressedPart == UiWindowChromePart.Close, TitleForeground);
+                _chrome.HotPart == UiWindowChromePart.Close, _chrome.PressedPart == UiWindowChromePart.Close, TitleForeground, StandardControlPaint.GetTheme(this));
         }
         _titleLabel.Foreground = TitleForeground;
         _productLabel.Foreground = TextForeground;
